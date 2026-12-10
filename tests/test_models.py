@@ -950,3 +950,42 @@ def test_to_geojson(tilematrixset):
 
     geojson = list(t.matrix_to_geojson(level=t.minzoom, geographic=False))
     assert geojson[0]["type"] == "Feature"
+
+
+def test_non_wgs84_geographic_crs_warning(monkeypatch):
+    """Test warning when TMS geographic CRS is not WGS84 and silencing via env var."""
+    import warnings
+
+    from morecantile.errors import NonWGS84GeographicCRSWarning
+
+    monkeypatch.delenv("MORECANTILE_SILENCE_GEOGRAPHIC_CRS_WARNING", raising=False)
+
+    with warnings.catch_warnings(record=True) as w_wgs84:
+        warnings.simplefilter("always")
+        TileMatrixSet.custom(
+            [-180, -90, 180, 90],
+            pyproj.CRS.from_epsg(3857),
+            id="wgs84_test",
+        )
+    assert not any(
+        issubclass(w.category, NonWGS84GeographicCRSWarning) for w in w_wgs84
+    )
+
+    with pytest.warns(NonWGS84GeographicCRSWarning):
+        TileMatrixSet.custom(
+            [2000000, 1000000, 6500000, 5500000],
+            pyproj.CRS.from_epsg(3035),
+            id="etrs89_test",
+        )
+
+    monkeypatch.setenv("MORECANTILE_SILENCE_GEOGRAPHIC_CRS_WARNING", "1")
+    with warnings.catch_warnings(record=True) as w_silenced:
+        warnings.simplefilter("always")
+        TileMatrixSet.custom(
+            [2000000, 1000000, 6500000, 5500000],
+            pyproj.CRS.from_epsg(3035),
+            id="etrs89_silenced",
+        )
+    assert not any(
+        issubclass(w.category, NonWGS84GeographicCRSWarning) for w in w_silenced
+    )

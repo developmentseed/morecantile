@@ -21,6 +21,10 @@ class PointOutsideTMSBounds(UserWarning):
     """Point is outside TMS bounds."""
 
 
+class NonWGS84GeographicCRSWarning(UserWarning):
+    """TMS geographic CRS is not WGS84."""
+
+
 class NoQuadkeySupport(MorecantileError):
     """Raised when a custom TileMatrixSet doesn't support quadkeys"""
 

@@ -25,6 +25,7 @@ from morecantile.commons import BoundingBox, Coords, Tile
 from morecantile.errors import (
     DeprecationError,
     InvalidZoomError,
+    NonWGS84GeographicCRSWarning,
     NoQuadkeySupport,
     PointOutsideTMSBounds,
     QuadKeyError,
@@ -519,6 +520,17 @@ class TileMatrixSet(BaseModel, arbitrary_types_allowed=True, extra="ignore"):
             if DEFAULT_GEOGRAPHIC_CRS
             else self.crs._pyproj_crs.geodetic_crs
         )
+        if (
+            self._geographic_crs != WGS84_CRS
+            and os.environ.get("MORECANTILE_SILENCE_GEOGRAPHIC_CRS_WARNING", "").lower()
+            not in ("1", "true", "yes")
+        ):
+            warnings.warn(
+                f"The TMS's geographic CRS ({self._geographic_crs.name}) is not WGS84 (EPSG:4326). "
+                "Set MORECANTILE_SILENCE_GEOGRAPHIC_CRS_WARNING=1 to silence this warning.",
+                NonWGS84GeographicCRSWarning,
+                stacklevel=2,
+            )
 
     @model_validator(mode="before")
     def check_for_old_specification(cls, data):
