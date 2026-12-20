@@ -847,7 +847,11 @@ class TileMatrixSet(BaseModel, arbitrary_types_allowed=True, extra="ignore"):
 
         # TODO: what if we want to construct a matrix for a level up ?
         tile_matrix = self.tileMatrices[-1]
-        factor = 1 / matrix_scale[0]
+        # `matrix_scale` is rounded to 2 decimals (e.g. 0.33 for a decimation base of 3)
+        # which is too coarse to derive the next matrices from.
+        factor = round(
+            self.tileMatrices[-2].scaleDenominator / tile_matrix.scaleDenominator, 6
+        )
         while not str(zoom) == tile_matrix.id:
             tile_matrix = TileMatrix(
                 id=str(int(tile_matrix.id) + 1),

@@ -1,6 +1,8 @@
 
 ## Unreleased
 
+* fix scale of the TileMatrix created above `maxzoom` for TMS with a decimation base like `3`, `6` or `7`
+
 ## 7.1.0 (2026-09-16)
 
 * add `matrix_to_geojson` method to `TileMatrixSet` class

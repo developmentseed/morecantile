@@ -233,6 +233,25 @@ def test_custom_tms_decimation():
                 assert round(a - b, 4) == 0
 
 
+@pytest.mark.parametrize("decimation_base", [2, 3, 4, 5, 6, 7])
+def test_custom_tms_decimation_extend_zoom(decimation_base):
+    """Matrices created above maxzoom should follow the decimation base."""
+    extent = (238170, 4334121, 377264, 4473215)
+    crs = pyproj.CRS.from_epsg(6342)
+    tms = TileMatrixSet.custom(extent, crs, decimation_base=decimation_base, maxzoom=3)
+    expected = TileMatrixSet.custom(
+        extent, crs, decimation_base=decimation_base, maxzoom=6
+    ).matrix(6)
+
+    with pytest.warns(UserWarning, match="TileMatrix not found for level: 6"):
+        matrix = tms.matrix(6)
+
+    assert matrix.matrixWidth == expected.matrixWidth
+    assert matrix.matrixHeight == expected.matrixHeight
+    assert matrix.cellSize == pytest.approx(expected.cellSize)
+    assert matrix.scaleDenominator == pytest.approx(expected.scaleDenominator)
+
+
 def test_nztm_quad_is_quad():
     """Test NZTM2000Quad."""
     tms = morecantile.tms.get("NZTM2000Quad")
