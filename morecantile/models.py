@@ -1748,7 +1748,8 @@ class TileMatrixSet(BaseModel, arbitrary_types_allowed=True, extra="ignore"):
 
         tiles = []
         matrix = self.matrix(target_zoom)
-        for j in range(ul_tile.y, lr_tile.y + 1):
+        row_step = -1 if matrix.cornerOfOrigin == "bottomLeft" else 1
+        for j in range(ul_tile.y, lr_tile.y + row_step, row_step):
             cf = (
                 matrix.get_coalesce_factor(j)
                 if matrix.variableMatrixWidths is not None

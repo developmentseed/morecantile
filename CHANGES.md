@@ -1,6 +1,8 @@
 
 ## Unreleased
 
+* Fix `TileMatrixSet.children()` returning no tiles for bottom-left origins.
+
 ## 7.1.0 (2026-09-16)
 
 * add `matrix_to_geojson` method to `TileMatrixSet` class
