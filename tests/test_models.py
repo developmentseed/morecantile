@@ -950,3 +950,21 @@ def test_to_geojson(tilematrixset):
 
     geojson = list(t.matrix_to_geojson(level=t.minzoom, geographic=False))
     assert geojson[0]["type"] == "Feature"
+
+
+@pytest.mark.parametrize("zoom", [None, 3])
+def test_bottom_left_children(zoom):
+    """Children cover the parent even when rows increase northward."""
+    tms = TileMatrixSet.custom(
+        [-100_000, -100_000, 100_000, 100_000],
+        pyproj.CRS.from_epsg(3857),
+        maxzoom=3,
+        corner_of_origin="bottomLeft",
+    )
+    parent = Tile(0, 1, 1)
+    children = tms.children(parent, zoom=zoom)
+    z = zoom or 2
+    scale = 2 ** (z - parent.z)
+    assert set(children) == {
+        Tile(x, y, z) for x in range(scale) for y in range(scale, 2 * scale)
+    }
