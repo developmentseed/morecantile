@@ -214,6 +214,17 @@ def test_feature():
         assert not feat.get("crs")
 
 
+def test_feature_zero_precision():
+    """Round both the bounding box and the polygon to whole degrees."""
+    tms = morecantile.tms.get("WebMercatorQuad")
+    feature = tms.feature(morecantile.Tile(19, 21, 5), precision=0)
+
+    assert feature["bbox"] == [34, -56, 45, -49]
+    assert feature["geometry"]["coordinates"] == [
+        [[34, -56], [34, -49], [45, -49], [45, -56], [34, -56]]
+    ]
+
+
 ################################################################################
 # replicate mercantile tests
 # https://github.com/mapbox/mercantile/blob/master/tests/test_funcs.py

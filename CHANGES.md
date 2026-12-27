@@ -1,6 +1,8 @@
 
 ## Unreleased
 
+* fix `TileMatrixSet.feature` ignoring `precision=0` for bounding boxes and polygon coordinates
+
 ## 7.1.0 (2026-09-16)
 
 * add `matrix_to_geojson` method to `TileMatrixSet` class
