@@ -71,6 +71,17 @@ def test_invalid_matrix():
         gnosisg_tms.matrix(29)
 
 
+def test_tiles_starting_in_alias():
+    """Include the first overlapping tile using each row's coalescence factor."""
+    assert list(gnosisg_tms.tiles(-130, 60, -120, 70, [1])) == [Tile(0, 0, 1)]
+    assert list(gnosisg_tms.tiles(-130, 40, -80, 60, [1])) == [
+        Tile(0, 0, 1),
+        Tile(2, 0, 1),
+        Tile(1, 1, 1),
+        Tile(2, 1, 1),
+    ]
+
+
 def test_gnosisg():
     """test GNOSISGlobalGrid TMS."""
     bounds = gnosisg_tms.xy_bounds(0, 0, 0)
