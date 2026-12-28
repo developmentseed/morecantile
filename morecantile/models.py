@@ -1521,7 +1521,8 @@ class TileMatrixSet(BaseModel, arbitrary_types_allowed=True, extra="ignore"):
         t = _parse_tile_arg(*tile)
 
         qk = []
-        for z in range(t.z, self.minzoom, -1):
+        # Quadkey length is the tile zoom, regardless of the first listed matrix.
+        for z in range(t.z, 0, -1):
             digit = 0
             mask = 1 << (z - 1)
             if t.x & mask:

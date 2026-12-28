@@ -1,6 +1,8 @@
 
 ## Unreleased
 
+* Preserve standard quadkeys when a tile matrix set starts above zoom zero.
+
 ## 7.1.0 (2026-09-16)
 
 * add `matrix_to_geojson` method to `TileMatrixSet` class
