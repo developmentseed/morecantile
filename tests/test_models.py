@@ -112,6 +112,25 @@ def test_quadkey():
     assert tms.quadkey(486, 332, 10) == expected
 
 
+@pytest.mark.parametrize(
+    "tile,expected",
+    [
+        (Tile(0, 0, 2), "00"),
+        (Tile(1, 1, 2), "03"),
+        (Tile(3, 2, 2), "31"),
+        (Tile(6, 4, 3), "310"),
+    ],
+)
+def test_quadkey_with_nonzero_minzoom(tile, expected):
+    """Limiting a Tile Matrix Set's zooms must not change its quadkeys."""
+    source = morecantile.tms.get("WebMercatorQuad")
+    subset = TileMatrixSet(crs=source.crs, tileMatrices=source.tileMatrices[2:5])
+    assert subset.minzoom == 2
+    quadkey = subset.quadkey(tile)
+    assert quadkey == expected
+    assert subset.quadkey_to_tile(quadkey) == tile
+
+
 def test_quadkey_to_tile():
     """Test quadkey to tile."""
     tms = morecantile.tms.get("WebMercatorQuad")
