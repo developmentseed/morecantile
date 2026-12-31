@@ -1378,10 +1378,7 @@ class TileMatrixSet(BaseModel, arbitrary_types_allowed=True, extra="ignore"):
                         if matrix.variableMatrixWidths is not None
                         else 1
                     )
-                    for i in range(minx, maxx + 1):
-                        if cf != 1 and i % cf:
-                            continue
-
+                    for i in range(minx - minx % cf, maxx + 1, cf):
                         yield Tile(i, j, z)
 
     def feature(

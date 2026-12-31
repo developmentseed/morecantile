@@ -1,6 +1,8 @@
 
 ## Unreleased
 
+* fix `TileMatrixSet.tiles` skipping the first overlapping tile when a bounding box starts in an alias column of a coalesced row
+
 ## 7.1.0 (2026-09-16)
 
 * add `matrix_to_geojson` method to `TileMatrixSet` class
