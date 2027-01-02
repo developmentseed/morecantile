@@ -284,6 +284,9 @@ def test_zoom_for_res():
 
     # native resolution of zoom 24 is 0.009330691929342784
     assert tms.zoom_for_res(0.0001) == 24
+    assert tms.zoom_for_res(0.0001, zoom_level_strategy="upper") == 24
+    assert tms.zoom_for_res(0.0001, zoom_level_strategy="lower") == 24
+    assert tms.zoom_for_res(100, max_z=8, zoom_level_strategy="lower") == 8
 
     # theoritical resolution of zoom 25 is 0.004665345964671392
     with pytest.warns(UserWarning):
