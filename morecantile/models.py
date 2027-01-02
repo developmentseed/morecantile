@@ -910,6 +910,10 @@ class TileMatrixSet(BaseModel, arbitrary_types_allowed=True, extra="ignore"):
             matrix_res = self.matrix(zoom_level).cellSize
             if res > matrix_res or abs(res - matrix_res) / matrix_res <= 1e-8:
                 break
+        else:
+            # The resolution is finer than the finest matrix in range, so
+            # the theoretical zoom is above max_z and clips to it.
+            return max_z
 
         if zoom_level > 0 and abs(res - matrix_res) / matrix_res > 1e-8:
             if zoom_level_strategy.lower() == "lower":
